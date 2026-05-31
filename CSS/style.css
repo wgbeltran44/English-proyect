@@ -280,23 +280,40 @@ nav a:hover, nav a.active {
     margin-bottom: 1rem;
 }
 
+/* Media Container - MODIFICADO: más alto y adaptable a imágenes */
 .media-container {
-    margin: 0 1rem 1rem 1rem;
+    margin: 0 -1rem 1rem -1rem;
+    width: calc(100% + 2rem);
     border-radius: 1rem;
     overflow: hidden;
     background: #e9f0f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;  /* Altura mínima aumentada */
 }
 
 .media-container img {
     width: 100%;
-    max-height: 220px;
-    object-fit: cover;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    max-height: 500px;  /* Altura máxima para imágenes grandes */
+}
+
+/* Soporte para imágenes de retrato o muy altas */
+.media-container img[style*="height"] {
+    height: auto;
+    max-height: 500px;
+    width: auto;
+    max-width: 100%;
 }
 
 .video-wrapper {
     position: relative;
-    padding-bottom: 56.25%;
+    padding-bottom: 65%;
     height: 0;
+    width: 100%;
 }
 
 .video-wrapper iframe {
@@ -353,5 +370,15 @@ footer {
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
-    transition: 0
-} 
+    transition: 0.2s;
+}
+
+#backToTop.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#backToTop:hover {
+    background: #1e88e5;
+    transform: scale(1.05);
+}
